@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+qa/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+.impeccable/

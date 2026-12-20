@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="360" viewBox="0 0 1200 360"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Peter Hessler in The New Yorker Archive (2000–2026)</title>
+  <desc id="hero-desc">Editorial archival banner showing the 27-year publication skyline of 89 Peter Hessler New Yorker pieces (66 print issues and 23 online columns) with Chinese book and translation indexing.</desc>
+
+  <rect width="1200" height="360" rx="16" fill="#F5F1E8" stroke="#D6CFC2" stroke-width="1.5"/>
+
+  <!-- Double editorial broadsheet top rule -->
+  <rect x="48" y="34" width="1104" height="4" fill="#141311"/>
+  <rect x="48" y="42" width="1104" height="1" fill="#141311" fill-opacity="0.35"/>
+
+  <!-- Left column: identity & plain-language summary -->
+  <g id="title-block" transform="translate(48 68)">
+    <!-- Bespoke P. ink crest matching favicon.svg -->
+    <g transform="translate(0 0)">
+      <rect width="46" height="46" rx="6" fill="#141311"/>
+      <path d="M14 34V13H22C26.2 13 29 15.2 29 19.2C29 23.1 26.2 25.3 22 25.3H17.5V34H14ZM17.5 22.4H21.6C24.1 22.4 25.6 21.2 25.6 19.2C25.6 17.1 24.1 15.9 21.6 15.9H17.5V22.4Z" fill="#F5F1E8"/>
+      <circle cx="33" cy="31" r="3.8" fill="#B83B28"/>
+    </g>
+
+    <text x="64" y="21"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="500" fill="#B83B28" letter-spacing="1.2">
+      ARCHIVAL INDEX · 2000–2026
+    </text>
+    <text x="64" y="45"
+          font-family="Georgia, 'Songti SC', serif"
+          font-size="20" font-weight="600" fill="#141311">
+      何伟《纽约客》二十七年全集
+    </text>
+
+    <text x="0" y="114"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="48" font-weight="700" fill="#141311" letter-spacing="-0.8">
+      Peter Hessler
+    </text>
+    <text x="0" y="166"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="40" font-weight="400" font-style="italic" fill="#3B3732">
+      in The New Yorker
+    </text>
+
+    <text x="0" y="214"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="21" font-weight="500" fill="#141311">
+      89 dispatches · 66 print issues · 23 online columns
+    </text>
+    <text x="0" y="246"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" fill="#615B52">
+      Print vs. web headlines · Verified Chinese books &amp; translations
+    </text>
+  </g>
+
+  <!-- Right column: true 2000–2026 Chronology Skyline specimen -->
+  <g id="skyline-proof" transform="translate(702 68)">
+    <rect width="450" height="252" rx="10" fill="#EFEAE0" stroke="#D6CFC2" stroke-width="1"/>
+
+    <text x="24" y="34"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#141311">
+      PUBLICATION SKYLINE
+    </text>
+
+    <!-- Legend -->
+    <g transform="translate(262 20)">
+      <rect x="0" y="2" width="12" height="12" rx="2" fill="#141311"/>
+      <text x="18" y="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#3B3732">Print</text>
+      <rect x="84" y="2" width="12" height="12" rx="2" fill="#B83B28"/>
+      <text x="102" y="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#B83B28">Web</text>
+    </g>
+
+    <!-- Baseline at y=198; max count=9 -> 14px per unit (126px tall max) -->
+    <line x1="24" y1="198" x2="426" y2="198" stroke="#141311" stroke-opacity="0.25" stroke-width="1.5"/>
+
+    <!-- Exact yearly bars 2000..2026 (print bottom #141311, web top #B83B28), step=15px, barWidth=10px -->
+    <g id="bars" transform="translate(24 0)">
+      <!-- 00: 4p 0w --><rect x="0"   y="142" width="10" height="56" rx="1.5" fill="#141311"/>
+      <!-- 01: 4p 0w --><rect x="15"  y="142" width="10" height="56" rx="1.5" fill="#141311"/>
+      <!-- 02: 2p 0w --><rect x="30"  y="170" width="10" height="28" rx="1.5" fill="#141311"/>
+      <!-- 03: 2p 0w --><rect x="45"  y="170" width="10" height="28" rx="1.5" fill="#141311"/>
+      <!-- 04: 3p 0w --><rect x="60"  y="156" width="10" height="42" rx="1.5" fill="#141311"/>
+      <!-- 05: 2p 0w --><rect x="75"  y="170" width="10" height="28" rx="1.5" fill="#141311"/>
+      <!-- 06: 1p 0w --><rect x="90"  y="184" width="10" height="14" rx="1.5" fill="#141311"/>
+      <!-- 07: 2p 0w --><rect x="105" y="170" width="10" height="28" rx="1.5" fill="#141311"/>
+      <!-- 08: 4p 0w --><rect x="120" y="142" width="10" height="56" rx="1.5" fill="#141311"/>
+      <!-- 09: 2p 1w --><rect x="135" y="170" width="10" height="28" rx="1.5" fill="#141311"/><rect x="135" y="156" width="10" height="13" rx="1.5" fill="#B83B28"/>
+      <!-- 10: 3p 2w --><rect x="150" y="156" width="10" height="42" rx="1.5" fill="#141311"/><rect x="150" y="128" width="10" height="27" rx="1.5" fill="#B83B28"/>
+      <!-- 11: 2p 2w --><rect x="165" y="170" width="10" height="28" rx="1.5" fill="#141311"/><rect x="165" y="142" width="10" height="27" rx="1.5" fill="#B83B28"/>
+      <!-- 12: 5p 4w --><rect x="180" y="128" width="10" height="70" rx="1.5" fill="#141311"/><rect x="180" y="72"  width="10" height="55" rx="1.5" fill="#B83B28"/>
+      <!-- 13: 4p 3w --><rect x="195" y="142" width="10" height="56" rx="1.5" fill="#141311"/><rect x="195" y="100" width="10" height="41" rx="1.5" fill="#B83B28"/>
+      <!-- 14: 3p 1w --><rect x="210" y="156" width="10" height="42" rx="1.5" fill="#141311"/><rect x="210" y="142" width="10" height="13" rx="1.5" fill="#B83B28"/>
+      <!-- 15: 2p 1w --><rect x="225" y="170" width="10" height="28" rx="1.5" fill="#141311"/><rect x="225" y="156" width="10" height="13" rx="1.5" fill="#B83B28"/>
+      <!-- 16: 2p 4w --><rect x="240" y="170" width="10" height="28" rx="1.5" fill="#141311"/><rect x="240" y="114" width="10" height="55" rx="1.5" fill="#B83B28"/>
+      <!-- 17: 2p 0w --><rect x="255" y="170" width="10" height="28" rx="1.5" fill="#141311"/>
+      <!-- 18: 1p 0w --><rect x="270" y="184" width="10" height="14" rx="1.5" fill="#141311"/>
+      <!-- 19: 1p 2w --><rect x="285" y="184" width="10" height="14" rx="1.5" fill="#141311"/><rect x="285" y="156" width="10" height="27" rx="1.5" fill="#B83B28"/>
+      <!-- 20: 5p 1w --><rect x="300" y="128" width="10" height="70" rx="1.5" fill="#141311"/><rect x="300" y="114" width="10" height="13" rx="1.5" fill="#B83B28"/>
+      <!-- 21: 3p 0w --><rect x="315" y="156" width="10" height="42" rx="1.5" fill="#141311"/>
+      <!-- 22: 1p 1w --><rect x="330" y="184" width="10" height="14" rx="1.5" fill="#141311"/><rect x="330" y="170" width="10" height="13" rx="1.5" fill="#B83B28"/>
+      <!-- 23: 1p 0w --><rect x="345" y="184" width="10" height="14" rx="1.5" fill="#141311"/>
+      <!-- 24: 1p 0w --><rect x="360" y="184" width="10" height="14" rx="1.5" fill="#141311"/>
+      <!-- 25: 1p 1w --><rect x="375" y="184" width="10" height="14" rx="1.5" fill="#141311"/><rect x="375" y="170" width="10" height="13" rx="1.5" fill="#B83B28"/>
+      <!-- 26: 3p 0w --><rect x="390" y="156" width="10" height="42" rx="1.5" fill="#141311"/>
+    </g>
+
+    <!-- Readable milestone years -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#615B52">
+      <text x="20"  y="228">00</text>
+      <text x="95"  y="228">05</text>
+      <text x="170" y="228">10</text>
+      <text x="245" y="228">15</text>
+      <text x="320" y="228">20</text>
+      <text x="404" y="228">26</text>
+    </g>
+  </g>
+</svg>
