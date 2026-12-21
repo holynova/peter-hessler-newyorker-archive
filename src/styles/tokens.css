@@ -1,25 +1,19 @@
 :root {
-  /* Surfaces & Inks */
+  /* Surfaces & Inks (single Warm Archival Rag palette, >=4.5:1 contrast across all grounds) */
   --bg-rag: #f5f1e8;
   --bg-rag-elevated: #faf7f0;
   --bg-rag-tint: #ebe5d8;
-  --bg-darkroom: #141311;
-  --bg-darkroom-elevated: #1c1a17;
 
   --ink-primary: #141311;
   --ink-secondary: #4a463e;
-  --ink-muted: #736d63;
-  --ink-on-dark: #f5f1e8;
-  --ink-on-dark-muted: #a39b8e;
+  --ink-muted: #635d54;
 
   --rule-hairline: rgba(20, 19, 17, 0.12);
   --rule-strong: rgba(20, 19, 17, 0.28);
-  --rule-darkroom: rgba(245, 241, 232, 0.14);
 
   /* Single Editorial Accent */
   --accent: #b83b28;
   --accent-soft: rgba(184, 59, 40, 0.08);
-  --accent-on-dark: #e09f67;
 
   /* Strict 4px Base Spacing Scale (Gestalt Hierarchy)
      --s-1  4px   Atomic coupling (icon + label)

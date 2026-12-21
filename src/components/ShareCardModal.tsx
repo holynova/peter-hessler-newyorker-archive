@@ -182,14 +182,9 @@ export function ShareCardModal({ payload, onClose }: ShareCardModalProps) {
     >
       <div className="share-dialog-surface">
         <div className="share-dialog-head">
-          <div>
-            <h2 id="share-dialog-heading" className="share-dialog-title">
-              {payload?.scope === 'result' ? '篇目档案分享卡' : '全集索引分享卡'}
-            </h2>
-            <p className="share-dialog-sub">
-              1080px 离线高清 PNG · 内嵌直达二维码
-            </p>
-          </div>
+          <h2 id="share-dialog-heading" className="share-dialog-title">
+            {payload?.scope === 'result' ? '篇目档案分享卡' : '全集索引分享卡'}
+          </h2>
           <button
             type="button"
             className="drawer-icon-btn"

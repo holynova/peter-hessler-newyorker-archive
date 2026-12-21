@@ -1,32 +1,29 @@
 import { ArrowUpDown, ArrowUpRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import {
+  sortArticlesForMatrix,
+  type HeadlineMode,
+  type MatrixSortKey,
+  type SortOrder,
+} from '../archive/query';
 import type { ArticleRecord } from '../types';
 
 interface IssueMatrixProps {
-  articles: ArticleRecord[];
-  headlineMode: 'print' | 'web';
+  articles: readonly ArticleRecord[];
+  headlineMode: HeadlineMode;
   onOpenArticle: (article: ArticleRecord) => void;
 }
 
-type SortKey = 'date' | 'words';
-
 export function IssueMatrix({ articles, headlineMode, onOpenArticle }: IssueMatrixProps) {
-  const [sortKey, setSortKey] = useState<SortKey>('date');
-  const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
+  const [sortKey, setSortKey] = useState<MatrixSortKey>('date');
+  const [sortDir, setSortDir] = useState<SortOrder>('desc');
 
-  const sorted = useMemo(() => {
-    const arr = [...articles];
-    arr.sort((a, b) => {
-      const cmp =
-        sortKey === 'date'
-          ? a.onlineDateIso.localeCompare(b.onlineDateIso)
-          : a.wordCount - b.wordCount;
-      return sortDir === 'desc' ? -cmp : cmp;
-    });
-    return arr;
-  }, [articles, sortKey, sortDir]);
+  const sorted = useMemo(
+    () => sortArticlesForMatrix(articles, sortKey, sortDir),
+    [articles, sortKey, sortDir]
+  );
 
-  const toggleSort = (key: SortKey) => {
+  const toggleSort = (key: MatrixSortKey) => {
     if (sortKey === key) setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
     else {
       setSortKey(key);
@@ -37,9 +34,7 @@ export function IssueMatrix({ articles, headlineMode, onOpenArticle }: IssueMatr
   if (articles.length === 0) {
     return (
       <div className="empty-state">
-        <p style={{ margin: 0, fontFamily: 'var(--font-serif-sc)', fontSize: '16px', fontWeight: 600 }}>
-          无匹配期号记录
-        </p>
+        <p className="empty-state-text">无匹配期号记录</p>
       </div>
     );
   }
@@ -65,10 +60,10 @@ export function IssueMatrix({ articles, headlineMode, onOpenArticle }: IssueMatr
         <table className="matrix-table">
           <thead>
             <tr>
-              <th>期号 / 上线</th>
-              <th>栏目 & 地域</th>
+              <th>期号</th>
+              <th>栏目 &amp; 地域</th>
               <th>英文标题</th>
-              <th>中文标题 & 译本</th>
+              <th>中文标题 &amp; 译本</th>
               <th>词数</th>
             </tr>
           </thead>
@@ -78,6 +73,7 @@ export function IssueMatrix({ articles, headlineMode, onOpenArticle }: IssueMatr
               return (
                 <tr
                   key={art.id}
+                  data-article-id={art.id}
                   onClick={() => onOpenArticle(art)}
                   tabIndex={0}
                   onKeyDown={(e) => {
@@ -87,20 +83,20 @@ export function IssueMatrix({ articles, headlineMode, onOpenArticle }: IssueMatr
                     }
                   }}
                 >
-                  <td className="tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', whiteSpace: 'nowrap' }}>
-                    <div>{art.issueDate ?? '网刊'}</div>
-                    <div style={{ color: 'var(--ink-muted)', fontSize: '11px' }}>{art.onlineDateIso}</div>
+                  <td className="matrix-cell-mono tabular">
+                    <div>{art.issueDate ?? art.onlineDateIso}</div>
+                    {art.issueDate && <div className="matrix-subdate">{art.onlineDateIso}</div>}
                   </td>
                   <td>
-                    <div style={{ fontFamily: 'var(--font-rubric)', fontStyle: 'italic' }}>{art.rubric}</div>
-                    <div style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>{art.region}</div>
+                    <div className="matrix-rubric">{art.rubric}</div>
+                    <div className="matrix-submeta">{art.region}</div>
                   </td>
-                  <td style={{ maxWidth: '300px' }}>
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 500 }}>{title}</div>
+                  <td className="matrix-title-col">
+                    <div className="matrix-headline-en">{title}</div>
                   </td>
-                  <td style={{ maxWidth: '280px' }}>
-                    <div style={{ fontFamily: 'var(--font-serif-sc)', fontWeight: 600 }}>{art.zhTitle}</div>
-                    <div style={{ fontSize: '12px', color: 'var(--ink-secondary)', marginTop: '2px' }}>
+                  <td className="matrix-tr-col">
+                    <div className="matrix-headline-zh">{art.zhTitle}</div>
+                    <div className="matrix-tr-links">
                       {art.books.map((b) => b.title).join(' · ')}
                       {art.onlineTranslations.length > 0 && (
                         <a
@@ -109,7 +105,6 @@ export function IssueMatrix({ articles, headlineMode, onOpenArticle }: IssueMatr
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           className="tr-direct-link"
-                          style={{ marginLeft: art.books.length ? '8px' : 0 }}
                         >
                           {art.onlineTranslations[0].source}
                           <ArrowUpRight size={11} />
@@ -117,9 +112,7 @@ export function IssueMatrix({ articles, headlineMode, onOpenArticle }: IssueMatr
                       )}
                     </div>
                   </td>
-                  <td className="tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', whiteSpace: 'nowrap' }}>
-                    {art.wordCount.toLocaleString()}
-                  </td>
+                  <td className="matrix-cell-mono tabular">{art.wordCount.toLocaleString()}</td>
                 </tr>
               );
             })}

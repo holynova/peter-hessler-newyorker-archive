@@ -24,15 +24,15 @@ export function buildSiteSharePayload(): ShareCardPayload {
   return {
     scope: 'site',
     id: 'site',
-    eyebrow: 'PETER HESSLER ARCHIVE · 2000–2026',
+    eyebrow: '2000–2026',
     title: '何伟《纽约客》二十七年全集',
     subtitle: 'Peter Hessler in The New Yorker',
     description:
-      '收录彼得·海斯勒（何伟）2000 至 2026 年发表于《纽约客》的全部 89 篇文章（66 篇纸刊杂志、23 篇官网专栏），含精准期号、双标题对照、中文译著收录及已核验公开译本。',
+      '收录彼得·海斯勒（何伟）2000 至 2026 年发表于《纽约客》的全部 89 篇文章（66 篇纸刊、23 篇网刊），含期号、双标题对照、译著收录及已核验公开译本。',
     facts: [
-      { label: '篇目总数', value: '89 篇' },
+      { label: '总篇数', value: '89 篇' },
       { label: '纸刊 / 网刊', value: '66 / 23' },
-      { label: '年份跨度', value: '2000–2026' },
+      { label: '跨度', value: '2000–2026' },
     ],
     url: PUBLIC_URL,
     qrUrl: `${PUBLIC_URL}?utm_source=share_card&utm_medium=qr`,
@@ -210,14 +210,14 @@ export async function renderShareCardCanvas(payload: ShareCardPayload): Promise<
   pCtx.font = `400 28px ${fontSans}`;
   const descLines = wrapText(pCtx, payload.description, contentW, 5);
 
-  const headerH = 176;
-  const eyebrowH = 40;
+  const headerH = 166;
+  const eyebrowH = payload.scope === 'site' ? 0 : 40;
   const titleH = titleLines.length * 70;
   const subtitleH = subtitleLines.length > 0 ? subtitleLines.length * 44 + 14 : 0;
   const descH = descLines.length * 44 + 28;
   const factsH = 128;
-  const qrBlockH = 232;
-  const bottomPad = 60;
+  const qrBlockH = 216;
+  const bottomPad = 56;
 
   const height = headerH + eyebrowH + titleH + subtitleH + descH + factsH + qrBlockH + bottomPad;
 
@@ -231,49 +231,52 @@ export async function renderShareCardCanvas(payload: ShareCardPayload): Promise<
   ctx.fillStyle = '#F5F1E8';
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle top double editorial rule
+  // Clean broadsheet header rule
   ctx.fillStyle = '#141311';
-  ctx.fillRect(padX, 44, contentW, 4);
-  ctx.fillRect(padX, 52, contentW, 1);
+  ctx.fillRect(padX, 44, contentW, 3);
 
   // Bespoke archival mark ("P.") drawn natively on canvas
   const badgeX = padX;
-  const badgeY = 78;
-  drawRoundedRect(ctx, badgeX, badgeY, 54, 54, 8);
+  const badgeY = 74;
+  drawRoundedRect(ctx, badgeX, badgeY, 50, 50, 8);
   ctx.fillStyle = '#141311';
   ctx.fill();
   ctx.fillStyle = '#F5F1E8';
-  ctx.font = `700 32px ${fontDisplay}`;
+  ctx.font = `700 30px ${fontDisplay}`;
   ctx.textBaseline = 'middle';
-  ctx.fillText('P', badgeX + 14, badgeY + 28);
+  ctx.fillText('P', badgeX + 13, badgeY + 26);
   ctx.fillStyle = '#B83B28';
   ctx.beginPath();
-  ctx.arc(badgeX + 41, badgeY + 38, 4.5, 0, Math.PI * 2);
+  ctx.arc(badgeX + 38, badgeY + 35, 4, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#141311';
-  ctx.font = `600 26px ${fontSerifSc}`;
-  ctx.fillText('何伟 ×《纽约客》全集档案', badgeX + 74, badgeY + 26);
+  ctx.font = `600 25px ${fontSerifSc}`;
+  ctx.fillText('何伟 ×《纽约客》全集档案', badgeX + 68, badgeY + 24);
 
   ctx.fillStyle = '#615B52';
-  ctx.font = `400 19px ${fontMono}`;
-  ctx.fillText('PETER HESSLER NEW YORKER ARCHIVE · 2000–2026', badgeX + 74, badgeY + 52);
+  ctx.font = `400 18px ${fontMono}`;
+  ctx.fillText('PETER HESSLER ARCHIVE · 2000–2026', badgeX + 68, badgeY + 48);
 
-  // Right header scope badge
-  ctx.fillStyle = '#B83B28';
-  ctx.font = `500 19px ${fontMono}`;
-  ctx.textAlign = 'right';
-  ctx.fillText(payload.scope === 'site' ? 'INDEX EDITION' : payload.id, width - padX, badgeY + 30);
-  ctx.textAlign = 'left';
+  // Right header scope identifier
+  if (payload.scope === 'result') {
+    ctx.fillStyle = '#B83B28';
+    ctx.font = `500 18px ${fontMono}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(payload.id, width - padX, badgeY + 28);
+    ctx.textAlign = 'left';
+  }
 
   let cursorY = headerH;
 
-  // Eyebrow rubric
-  ctx.fillStyle = '#B83B28';
-  ctx.font = `italic 500 24px ${fontDisplay}`;
-  ctx.fillText(payload.eyebrow, padX, cursorY);
-  cursorY += eyebrowH + 14;
+  //Eyebrow rubric only for single-article dispatches
+  if (payload.scope === 'result') {
+    ctx.fillStyle = '#B83B28';
+    ctx.font = `italic 500 24px ${fontDisplay}`;
+    ctx.fillText(payload.eyebrow, padX, cursorY);
+    cursorY += eyebrowH + 10;
+  }
 
   // Main headline (Chinese)
   ctx.fillStyle = '#141311';
@@ -326,7 +329,7 @@ export async function renderShareCardCanvas(payload: ShareCardPayload): Promise<
   cursorY += 88;
 
   // Bottom folio QR card
-  const boxH = 224;
+  const boxH = 208;
   drawRoundedRect(ctx, padX, cursorY, contentW, boxH, 10);
   ctx.fillStyle = '#EFEAE0';
   ctx.fill();
@@ -334,35 +337,31 @@ export async function renderShareCardCanvas(payload: ShareCardPayload): Promise<
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  const qrSize = 176;
+  const qrSize = 164;
   const qrCanvas = document.createElement('canvas');
   await QRCode.toCanvas(qrCanvas, payload.qrUrl, {
     width: qrSize,
     margin: 1,
     color: { dark: '#141311', light: '#EFEAE0' },
   });
-  ctx.drawImage(qrCanvas, padX + 24, cursorY + 24, qrSize, qrSize);
+  ctx.drawImage(qrCanvas, padX + 22, cursorY + 22, qrSize, qrSize);
 
-  const infoX = padX + 24 + qrSize + 28;
-  const infoMaxW = contentW - (24 + qrSize + 28 + 24);
+  const infoX = padX + 22 + qrSize + 28;
+  const infoMaxW = contentW - (22 + qrSize + 28 + 24);
   ctx.fillStyle = '#141311';
   ctx.font = `600 24px ${fontSerifSc}`;
-  ctx.fillText('扫码访问档案与核验原刊线索', infoX, cursorY + 62);
-
-  ctx.fillStyle = '#615B52';
-  ctx.font = `400 20px ${fontSans}`;
-  ctx.fillText('含期号对照、纸刊与网页差异及已出版中译记录', infoX, cursorY + 102);
+  ctx.fillText('扫码直达档案页面', infoX, cursorY + 66);
 
   ctx.fillStyle = '#B83B28';
   ctx.font = `500 18px ${fontMono}`;
   const urlLines = wrapText(ctx, payload.url, infoMaxW, 2);
   urlLines.forEach((line, i) => {
-    ctx.fillText(line, infoX, cursorY + 148 + i * 26);
+    ctx.fillText(line, infoX, cursorY + 114 + i * 26);
   });
 
   ctx.fillStyle = '#8C8478';
   ctx.font = `400 16px ${fontMono}`;
-  ctx.fillText(`${APP_VERSION_TAG} · newyorker.com & peterhessler.net`, infoX, cursorY + 198);
+  ctx.fillText(`${APP_VERSION_TAG} · newyorker.com`, infoX, cursorY + 178);
 
   return canvas;
 }

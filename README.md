@@ -18,7 +18,7 @@ An editorial archival index covering all **89 pieces** published by Peter Hessle
 ## What Is Included
 
 - **27-Year Chronology Skyline (2000–2026):** Stacked year-by-year print and web cadence bars across five geographical periods (China 1999–2007, Colorado, Egypt, Chengdu, and return to America), with hover previews and click-to-filter years.
-- **Dual Headline Parity:** Switch seamlessly between print magazine titles (*Danger Drive*, *Paperboy*) and online titles (*Why Doesn’t Anyone Want to Fix One of America’s Scariest Roads?*, *The Paperboy’s Secret*), noting alternate headlines alongside every record.
+- **Dual Headline Parity:** Switch seamlessly between print magazine titles (*Danger Drive*, *Paperboy*) and online titles (*Why Doesn’t Anyone Want to Fix One of America’s Scariest Roads?*, *The Paperboy’s Secret*), with side-by-side diffs inside every article dossier.
 - **Three Complementary Views:** Broadsheet Chronological Ledger, Sortable Issue & Word-Count Matrix, and Verified Chinese Translation & Book Cross-Index (*River Town*, *Oracle Bones*, *Country Driving*, *Strange Stones*, *The Buried*, *Other Rivers*).
 - **Reading Dossier & Offline Share Cards:** Deep-linked article dossiers (`/#NYR-xx`) linking directly to official `newyorker.com` originals and issue tables of contents, plus client-side `1080px` PNG share cards with offline QR codes.
 - **Zero-Shift Slow-Network Loading:** Self-hosted `font-display: optional` webfonts, aspect-ratio reserved media plates, and tabular numeric controls eliminate cumulative layout shift (`CLS = 0`).
@@ -30,6 +30,7 @@ Built with React 19, TypeScript, and Vite using `pnpm`:
 ```bash
 pnpm install
 pnpm dev
+pnpm test
 pnpm build
 ```
 

@@ -53,11 +53,9 @@ export function DossierDrawer({
       aria-labelledby="dossier-title"
       onClick={onClose}
     >
-      <aside className="dossier-drawer" onClick={(e) => e.stopPropagation()}>
+      <aside className="dossier-drawer" data-article-id={article.id} onClick={(e) => e.stopPropagation()}>
         <div className="drawer-topbar">
-          <span className="tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--ink-muted)', flex: 1 }}>
-            {article.issueDate ?? article.onlineDateIso}
-          </span>
+          <span className="drawer-date tabular">{article.issueDate ?? article.onlineDateIso}</span>
           <div className="drawer-nav-group">
             <button
               type="button"
@@ -92,7 +90,7 @@ export function DossierDrawer({
           {hasPhotoPlate && (
             <div className="drawer-plate-frame">
               {imgFailed ? (
-                <div className="drawer-plate-fallback">题图来自《纽约客》归档 · 当前网络下暂未载入</div>
+                <div className="drawer-plate-fallback">题图暂未载入</div>
               ) : (
                 <img
                   key={article.id}
@@ -108,36 +106,25 @@ export function DossierDrawer({
           )}
 
           <div className="drawer-titles">
-            <div style={{ fontFamily: 'var(--font-rubric)', fontStyle: 'italic', fontSize: '15px', color: 'var(--accent)' }}>
+            <div className="drawer-rubric">
               {article.rubric} · {article.region}
             </div>
-            <h2 id="dossier-title" style={{ margin: 0, fontFamily: 'var(--font-serif-sc)', fontSize: '24px', lineHeight: 1.28 }}>
+            <h2 id="dossier-title" className="drawer-headline-zh">
               {article.zhTitle}
             </h2>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 600, lineHeight: 1.3 }}>
-              {article.printHeadline}
-            </div>
+            <div className="drawer-headline-en">{article.printHeadline}</div>
             {article.hasPrintHeadlineDiff && (
-              <div style={{ fontSize: '13.5px', color: 'var(--ink-secondary)' }}>
-                网页标题：{article.webHeadline}
-              </div>
+              <div className="drawer-headline-alt">网页：{article.webHeadline}</div>
             )}
             <div className="drawer-meta-inline tabular">
-              {article.issueDate ? `纸刊 ${article.issueDate} · ` : '纯网络版 · '}
-              上线 {article.onlineDateIso} · {article.wordCount.toLocaleString()} 词
-              {article.tocSection ? ` · ${article.tocSection}` : ''}
+              {article.contentSource === 'web' ? '网刊 · ' : ''}
+              {article.onlineDateIso} 上线 · {article.wordCount.toLocaleString()} 词
             </div>
           </div>
 
-          {article.rubricNote && (
-            <div style={{ fontSize: '12.5px', color: 'var(--ink-muted)' }}>
-              注：{article.rubricNote}
-            </div>
-          )}
+          {article.rubricNote && <div className="drawer-note">{article.rubricNote}</div>}
 
-          <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.75 }}>
-            {article.zhSummary}
-          </p>
+          <p className="drawer-summary">{article.zhSummary}</p>
 
           {article.dek && <p className="drawer-dek-quote">“{article.dek}”</p>}
 
@@ -146,9 +133,7 @@ export function DossierDrawer({
               {article.books.map((b, i) => (
                 <div key={i} className="drawer-tr-item">
                   <strong>{b.title}</strong>
-                  <div style={{ marginTop: '4px', color: 'var(--ink-secondary)', fontSize: '12.5px' }}>
-                    {b.note}
-                  </div>
+                  <div className="drawer-tr-note">{b.note}</div>
                 </div>
               ))}
               {article.onlineTranslations.map((t, i) => (
@@ -157,17 +142,16 @@ export function DossierDrawer({
                   href={t.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="drawer-tr-item"
-                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', textDecoration: 'none' }}
+                  className="drawer-tr-item drawer-tr-link"
                 >
                   <div>
-                    <div style={{ fontWeight: 600, color: 'var(--accent)' }}>{t.title}</div>
-                    <div style={{ fontSize: '12px', color: 'var(--ink-secondary)', marginTop: '2px' }}>
+                    <div className="drawer-tr-title">{t.title}</div>
+                    <div className="drawer-tr-meta">
                       {t.source}
                       {t.translator ? ` · ${t.translator}` : ''}
                     </div>
                   </div>
-                  <ArrowUpRight size={15} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                  <ArrowUpRight size={15} className="drawer-tr-arrow" />
                 </a>
               ))}
             </div>

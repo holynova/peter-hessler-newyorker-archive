@@ -1,13 +1,14 @@
 {
   "name": "peter-hessler-newyorker-archive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Peter Hessler (何伟) × The New Yorker Complete Dispatch Archive & Chinese Translation Atlas (2000–2026)",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4173"
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test tests/archive.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.3.1",

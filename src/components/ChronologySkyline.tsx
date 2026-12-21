@@ -1,16 +1,15 @@
 import { useMemo, useState } from 'react';
+import { ARCHIVE_YEARS, buildSkylineData, type HeadlineMode } from '../archive/query';
 import type { ArticleRecord } from '../types';
 
 interface ChronologySkylineProps {
-  allArticles: ArticleRecord[];
+  allArticles: readonly ArticleRecord[];
   filteredIds: Set<string>;
   selectedYear: number | null;
-  headlineMode: 'print' | 'web';
+  headlineMode: HeadlineMode;
   onSelectYear: (year: number | null) => void;
   onOpenArticle: (article: ArticleRecord) => void;
 }
-
-const YEARS = Array.from({ length: 27 }, (_, i) => 2000 + i);
 
 export function ChronologySkyline({
   allArticles,
@@ -22,26 +21,13 @@ export function ChronologySkyline({
 }: ChronologySkylineProps) {
   const [hovered, setHovered] = useState<ArticleRecord | null>(null);
 
-  const byYear = useMemo(() => {
-    const map = new Map<number, ArticleRecord[]>();
-    for (const y of YEARS) map.set(y, []);
-    const sorted = [...allArticles].sort((a, b) => a.onlineDateIso.localeCompare(b.onlineDateIso));
-    for (const a of sorted) {
-      map.get(a.onlineYear)?.push(a);
-    }
-    return map;
-  }, [allArticles]);
-
-  const maxWords = useMemo(
-    () => Math.max(...allArticles.map((a) => a.wordCount || 1000), 10634),
-    [allArticles]
-  );
+  const { maxWords, byYear } = useMemo(() => buildSkylineData(allArticles), [allArticles]);
 
   return (
     <div className="skyline-block">
       <div className="skyline-chart-wrap">
         <div className="skyline-years-grid">
-          {YEARS.map((year) => {
+          {ARCHIVE_YEARS.map((year) => {
             const list = byYear.get(year) ?? [];
             const isYearSelected = selectedYear === year;
             return (
@@ -70,6 +56,7 @@ export function ChronologySkyline({
                         onMouseEnter={() => setHovered(art)}
                         onFocus={() => setHovered(art)}
                         onMouseLeave={() => setHovered(null)}
+                        onBlur={() => setHovered(null)}
                         onClick={() => onOpenArticle(art)}
                       />
                     );
@@ -89,12 +76,12 @@ export function ChronologySkyline({
         </div>
       </div>
 
-      {/* Permanently reserved single-line slot so hovering bars causes 0px shift */}
+      {/* Permanently reserved inspector row: blank whitespace at rest, 0px layout shift on hover */}
       <div className="skyline-readout" aria-live="polite">
-        {hovered ? (
+        {hovered && (
           <>
             <div className="skyline-readout-main">
-              <span className="tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--ink-muted)', flexShrink: 0 }}>
+              <span className="skyline-readout-date tabular">
                 {hovered.issueDate ?? hovered.onlineDateIso}
               </span>
               <strong className="skyline-readout-title">{hovered.zhTitle}</strong>
@@ -102,14 +89,10 @@ export function ChronologySkyline({
                 {headlineMode === 'print' ? hovered.printHeadline : hovered.webHeadline}
               </span>
             </div>
-            <span className="tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--ink-muted)', flexShrink: 0 }}>
+            <span className="skyline-readout-words tabular">
               {hovered.wordCount.toLocaleString()} 词
             </span>
           </>
-        ) : (
-          <span className="tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', color: 'var(--ink-muted)' }}>
-            2000–2026
-          </span>
         )}
       </div>
     </div>
